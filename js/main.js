@@ -914,13 +914,16 @@
 
     var start = performance.now(), poofAt = null, ready = false;
     var AUTO = 6000; // the wordmark waits about five seconds for a click, then lets the visitor in
+    var film = startFilm(); // the flying carpet, or null when the wordmark should open on its own
     function finish(fast) {
       if (done) return; done = true;
+      if (film) film.stop();
       cover.classList.add(fast ? "is-leaving-fast" : "is-leaving");
       root.classList.remove("intro-active");
       setTimeout(function () { cancelAnimationFrame(raf); cover.remove(); }, fast ? 450 : 2300);
     }
     function enter() {
+      if (film && film.playing) { finish(true); return; } // a click during the flight opens the site straight away
       if (!ready) { finish(true); return; }      // image not loaded yet: just open the site
       if (poofAt == null) { poofAt = performance.now() - start; cover.classList.add("is-poof"); }
       else finish(true);                         // a second click skips the rest
@@ -930,7 +933,40 @@
       if (done) { document.removeEventListener("keydown", onKey); return; }
       if (e.key === "Escape") finish(true); else enter();
     });
-    setTimeout(function () { finish(false); }, 12000); // safety net
+    setTimeout(function () { finish(false); }, film ? 18000 : 12000); // safety net
+
+    // The film: Midnight Bloom from close to far, then past the lens to reveal the name (images/intro/).
+    // It ends on the wordmark, exactly where the canvas draws it, and the canvas takes over from there.
+    // Without a quick start (slow line, data saver, autoplay blocked) the wordmark opens alone, as before.
+    function startFilm() {
+      var net = navigator.connection || {};
+      if (net.saveData || /2g/.test(net.effectiveType || "")) return null;
+      var tall = W < H, f = tall ? { w: 810, h: 1440, name: 0.68, src: "phone" } : { w: 1920, h: 1080, name: 0.5, src: "computer" };
+      var v = document.createElement("video"), seen = 0, last = -1, watch;
+      f.playing = true; f.scale = Math.max(W / f.w, H / f.h);
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = "auto"; v.disablePictureInPicture = true;
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.tabIndex = -1;
+      v.src = "/images/intro/midnight-bloom-" + f.src + ".mp4?v=1";
+      function over(complete) {
+        if (!f.playing) return;
+        f.playing = false; f.complete = complete; clearInterval(watch); start = performance.now();
+        if (complete) { cover.classList.add("is-named"); setTimeout(function () { v.remove(); }, 700); }
+        else { cover.classList.remove("is-flying"); v.pause(); v.removeAttribute("src"); v.load(); v.remove(); }
+        if (f.next) f.next();
+      }
+      f.stop = function () { clearInterval(watch); v.pause(); };
+      v.addEventListener("playing", function () { cover.classList.add("is-flying"); });
+      v.addEventListener("ended", function () { over(true); });
+      v.addEventListener("error", function () { over(false); });
+      // three seconds to begin, and no pause longer than that on the way
+      watch = setInterval(function () {
+        if (document.hidden) { seen = 0; return; }
+        if (v.currentTime !== last) { last = v.currentTime; seen = 0; } else if ((seen += 250) >= 3000) over(false);
+      }, 250);
+      cover.insertBefore(v, canvas);
+      var p = v.play(); if (p && p.catch) p.catch(function () { over(false); });
+      return f;
+    }
 
     // soft glowing sprites for the dust
     function sprite(inner, mid) {
@@ -945,8 +981,10 @@
     var img = new Image();
     img.onerror = function () { finish(true); };
     img.onload = function () {
-      var mobile = W < 700;
-      var lw = Math.min(W * (mobile ? 0.84 : 0.66), 940), lh = lw * img.height / img.width;
+      if (film && film.playing) { film.next = img.onload; return; } // the name waits for the film
+      if (done) return;
+      var mobile = W < 700, named = !!(film && film.complete);
+      var lw = named ? film.w * film.name * film.scale : Math.min(W * (mobile ? 0.84 : 0.66), 940), lh = lw * img.height / img.width;
       var lx = (W - lw) / 2, ly = (H - lh) / 2, cx = W / 2, cy = H / 2;
       function layer(scale, colour) {
         var c = document.createElement("canvas"), g = c.getContext("2d");
@@ -990,6 +1028,7 @@
       ready = true;
 
       var IN = 900, SHINE = 1000, SHINE_LEN = 900, CYCLE = 2700;
+      if (named) { SHINE = 100; AUTO = 1250; } // the film has shown the name: one passing light, then the dust
       function ease(u) { return u < 0 ? 0 : u > 1 ? 1 : 1 - Math.pow(1 - u, 3); }
 
       function frame(now) {
@@ -1008,7 +1047,7 @@
         else glowA = (0.75 + 0.35 * Math.max(0, 1 - poofS * 4)) * Math.max(0, 1 - poofS * 1.4);
 
         // the wordmark, rising out of the dark
-        var a = ease(t / IN), s = 0.965 + 0.035 * a;
+        var a = named ? 1 : ease(t / IN), s = 0.965 + 0.035 * a;
         var dw = lw * s, dh = lh * s, dx = cx - dw / 2, dy = cy - dh / 2;
         if (glowA > 0) {
           ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = glowA * a;
