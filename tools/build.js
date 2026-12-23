@@ -128,7 +128,7 @@ function head(o) {
     '<link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>',
     ...(o.preload || []),
     '<link rel="stylesheet" href="/css/style.css?v=' + VER["css/style.css"] + '">',
-    o.path === "/" ? INTRO : "", // the wordmark intro greets visitors on the home page only
+    o.path === "/" ? INTRO : "", // the flying carpet intro greets visitors on the home page only
     o.unroll ? UNROLL : "",
     o.jsonld || ""
   ].filter(Boolean);
