@@ -1188,7 +1188,7 @@
       key = ctx.createRadialGradient(W * 0.3, PAD + H * 0.15, 0, W * 0.3, PAD + H * 0.15, W * 0.85);
       key.addColorStop(0, "rgba(255,226,184,.05)"); key.addColorStop(1, "rgba(255,226,184,0)");
       vig = ctx.createRadialGradient(W * 0.45, PAD + H * 0.45, W * 0.3, W * 0.45, PAD + H * 0.45, W * 0.8);
-      vig.addColorStop(0, "rgba(20,11,6,0)"); vig.addColorStop(1, "rgba(20,11,6,.18)");
+      vig.addColorStop(0, "rgba(20,11,6,0)"); vig.addColorStop(1, "rgba(20,11,6,.1)");
       return true;
     }
     // how far the cloth is lifted at u (0 to 1 along the length), in device pixels; down is positive
