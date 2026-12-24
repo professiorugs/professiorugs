@@ -769,11 +769,11 @@ main > section:first-child .media::before { content: none; }
 .intro.is-flying video { opacity: 1; }
 .intro.is-named video { opacity: 0; transition: opacity .3s ease .05s; } /* the canvas draws the same name in the same place */
 .intro.is-leaving { opacity: 0; pointer-events: none; }
-.intro.is-named.is-leaving { transition-duration: .6s; } /* after the film the page opens quickly */
+.intro.is-named.is-leaving { transition-duration: 1.5s; } /* after the film */
 .intro.is-leaving-fast, .intro.is-named.is-leaving-fast { opacity: 0; pointer-events: none; transition-duration: .45s; }
 .intro-skip { transition: opacity .6s ease; }
 .intro.is-poof .intro-skip { opacity: 0 !important; animation: none; }
-.intro.is-flying .intro-skip { display: none; } /* the film is over in moments; a click still skips it */
+.intro.is-flying .intro-skip { display: none; } /* no words over the film and the name; a click still skips them */
 .intro-skip {
   position: absolute; left: 0; right: 0; bottom: calc(32px + env(safe-area-inset-bottom, 0px)); text-align: center;
   font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(233, 217, 188, .62);

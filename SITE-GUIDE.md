@@ -61,10 +61,10 @@ All motion is slow and switches off for visitors who choose "reduce motion":
 7. Heritage & Origins: in the Prologue a twisted thread draws down the timeline as you scroll and ties a small knot at each date; in Chapter I three Turkish knots are tied on the loom, a weft is laid over them and beaten down, again and again; in Chapter IV the naqsheh (knot chart) fills in a row at a time from the bottom up. The drawings are inline SVG in `heritage/index.html`; the timing is in `initTimeline`, `initKnotFig` and `initNaqsheh` in `js/main.js`.
 
 ## The intro
-The whole intro lasts about 4.5 seconds and plays on the home page once per browser tab session (`sessionStorage`). To see it again, open `https://professiorugs.com/?intro`.
+The whole intro lasts about 9 seconds (a click or tap skips it) and plays on the home page once per browser tab session (`sessionStorage`). To see it again, open `https://professiorugs.com/?intro`.
 
-1. **The film** (silent, about 3.3 seconds): Midnight Bloom opens close, flies off into a dark hall, turns back past the lens and reveals the wordmark. `images/intro/midnight-bloom-computer.mp4` (16:9) plays on wide screens and `midnight-bloom-phone.mp4` (9:16) on tall ones.
-2. **The wordmark to dust**: the film ends on the wordmark exactly where the page draws it (`name` in `startFilm()` in `js/main.js` is its width as a share of the film's width), a quick light passes over it, and it dissolves into gold dust as the page opens (the timings are in the `if (named)` line of `initIntro()`).
+1. **The film** (silent, about 4.3 seconds): Midnight Bloom opens close, floats in a dark hall, glides under the lens and rises slowly past it to reveal the wordmark. `images/intro/midnight-bloom-computer.mp4` (16:9) plays on wide screens and `midnight-bloom-phone.mp4` (9:16) on tall ones.
+2. **The wordmark to dust**: the film ends on the wordmark exactly where the page draws it (`name` in `startFilm()` in `js/main.js` is its width as a share of the film's width), it rests there for three seconds while a light passes over it, and then it dissolves into gold dust as the page opens by itself (the timings are in the `if (named)` line of `initIntro()`; `AUTO` is the three seconds, in milliseconds).
 
 A click or tap during the film opens the site straight away. If the film cannot start within three seconds, stalls, or the phone blocks video or saves data, the wordmark opens on its own: it waits about five seconds for a click or tap, then dissolves. Visitors with "reduce motion" switched on see no intro. When replacing the film, keep the file names, raise the `?v=` number in `startFilm()`, and keep the background `#33241b` to `#241914` at the end so it meets the page.
 
