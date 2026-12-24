@@ -920,7 +920,7 @@
       if (film) film.stop();
       cover.classList.add(fast ? "is-leaving-fast" : "is-leaving");
       root.classList.remove("intro-active");
-      setTimeout(function () { cancelAnimationFrame(raf); cover.remove(); }, fast ? 450 : 2300);
+      setTimeout(function () { cancelAnimationFrame(raf); cover.remove(); }, fast ? 450 : film && film.complete ? 650 : 2300);
     }
     function enter() {
       if (film && film.playing) { finish(true); return; } // a click during the flight opens the site straight away
@@ -946,7 +946,7 @@
       f.playing = true; f.scale = Math.max(W / f.w, H / f.h);
       v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = "auto"; v.disablePictureInPicture = true;
       v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.tabIndex = -1;
-      v.src = "/images/intro/midnight-bloom-" + f.src + ".mp4?v=1";
+      v.src = "/images/intro/midnight-bloom-" + f.src + ".mp4?v=2";
       function over(complete) {
         if (!f.playing) return;
         f.playing = false; f.complete = complete; clearInterval(watch); start = performance.now();
@@ -1010,7 +1010,7 @@
       if (data) for (var y = 0; y < probe.height; y += 1) for (var x = 0; x < probe.width; x += 1)
         if (data[(y * probe.width + x) * 4 + 3] > 120) pts.push(x, y);
       var target = mobile ? 1500 : 3400, n = pts.length / 2, parts = [];
-      var sc = lw / 940, SPAN = 0.6; // dissolve sweeps left to right over SPAN seconds
+      var sc = lw / 940, SPAN = named ? 0.4 : 0.6; // dissolve sweeps left to right over SPAN seconds
       for (var i = 0; i < Math.min(target, n); i++) {
         var j = i + Math.floor(Math.random() * (n - i)), px = pts[j * 2], py = pts[j * 2 + 1];
         pts[j * 2] = pts[i * 2]; pts[j * 2 + 1] = pts[i * 2 + 1];
@@ -1028,7 +1028,8 @@
       ready = true;
 
       var IN = 900, SHINE = 1000, SHINE_LEN = 900, CYCLE = 2700;
-      if (named) { SHINE = 100; AUTO = 1250; } // the film has shown the name: one passing light, then the dust
+      // after the film: one quick passing light, then the dust while the page opens, about 4.5 seconds in all
+      if (named) { SHINE = 20; SHINE_LEN = 310; AUTO = 330; }
       function ease(u) { return u < 0 ? 0 : u > 1 ? 1 : 1 - Math.pow(1 - u, 3); }
 
       function frame(now) {
@@ -1095,7 +1096,7 @@
           ctx.drawImage(GOLD, sp.x - 0.8, sp.y - r * 3, 1.6, r * 6);
         }
         var gU = (t - (SHINE + SHINE_LEN - 160)) / 520;
-        if (gU > 0 && gU < 1 && (poofS < 0 || poofS < 0.1)) {
+        if (gU > 0 && gU < 1 && poofS < (named ? 0.5 : 0.1)) {
           var ge = Math.sin(gU * Math.PI), gx = lx + lw * 0.985, gy = ly + lh * 0.12, gl = lh * 0.55 * ge;
           ctx.globalAlpha = ge;
           ctx.drawImage(GOLD, gx - gl * 0.35, gy - gl * 0.35, gl * 0.7, gl * 0.7);
@@ -1126,7 +1127,7 @@
             ctx.globalAlpha = al;
             ctx.drawImage(p.spr, X - rr, Y - rr, rr * 2, rr * 2);
           }
-          if (poofS > 1.0) finish(false);   // the dark lifts slowly while the dust drifts on
+          if (poofS > (named ? 0.12 : 1.0)) finish(false);   // the dark lifts slowly while the dust drifts on
         }
         ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
 
