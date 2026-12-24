@@ -1186,7 +1186,7 @@
       sctx.drawImage(img, 0, 0, W, H);
       // soft studio light: warm from the upper left, easing off toward the far corners
       key = ctx.createRadialGradient(W * 0.3, PAD + H * 0.15, 0, W * 0.3, PAD + H * 0.15, W * 0.85);
-      key.addColorStop(0, "rgba(255,236,206,.08)"); key.addColorStop(1, "rgba(255,236,206,0)");
+      key.addColorStop(0, "rgba(255,226,184,.05)"); key.addColorStop(1, "rgba(255,226,184,0)");
       vig = ctx.createRadialGradient(W * 0.45, PAD + H * 0.45, W * 0.3, W * 0.45, PAD + H * 0.45, W * 0.8);
       vig.addColorStop(0, "rgba(20,11,6,0)"); vig.addColorStop(1, "rgba(20,11,6,.18)");
       return true;
@@ -1219,8 +1219,8 @@
       for (i = 0; i <= 24; i++) {
         u = i / 24;
         s = Math.max(-1.4, Math.min(1.4, (lift(u + 0.004, a, 0) - lift(u - 0.004, a, 0)) / (0.008 * W) / k));
-        lit.addColorStop(u, "rgba(255,240,214," + (Math.max(0, -s) * 0.06).toFixed(3) + ")");
-        shade.addColorStop(u, "rgba(26,14,8," + (Math.max(0, s) * 0.09).toFixed(3) + ")");
+        lit.addColorStop(u, "rgba(255,240,214," + (Math.max(0, -s) * 0.045).toFixed(3) + ")");
+        shade.addColorStop(u, "rgba(26,14,8," + (Math.max(0, s) * 0.17).toFixed(3) + ")");
       }
       ctx.fillStyle = shade; ctx.fillRect(0, 0, W, H + 2 * PAD);
       ctx.fillStyle = lit; ctx.fillRect(0, 0, W, H + 2 * PAD);
@@ -1230,7 +1230,7 @@
       var ph = ((t + 9) % 13) / 4.2;
       if (ph < 1) {
         var e = ph * ph * (3 - 2 * ph), cx = (-0.3 + 1.6 * e) * W, g = ctx.createLinearGradient(cx - 0.22 * W, -0.07 * W, cx + 0.22 * W, 0.07 * W);
-        g.addColorStop(0, "rgba(255,241,214,0)"); g.addColorStop(0.5, "rgba(255,241,214,.09)"); g.addColorStop(1, "rgba(255,241,214,0)");
+        g.addColorStop(0, "rgba(255,241,214,0)"); g.addColorStop(0.5, "rgba(255,232,196,.07)"); g.addColorStop(1, "rgba(255,241,214,0)");
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, H + 2 * PAD);
       }
       ctx.globalCompositeOperation = "source-over";
